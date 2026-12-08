@@ -16,7 +16,7 @@ const routes = new Map<string,Route>([
   ['/api/news', news],
 ]);
 
-export async function handleApi(url: URL, send: (status: number, body: unknown) => void) {
+export async function handleApi<T>(url: URL, send: (status: number, body: unknown) => T): Promise<T> {
   const market = url.searchParams.get('market') === 'NSE' ? 'NSE' : 'US';
   if (!upstox && (market === 'NSE' || url.pathname === '/api/quotes')) {
     return send(503, { error:'Add UPSTOX_ANALYTICS_TOKEN to .env and restart Vektor.' });

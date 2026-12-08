@@ -2,9 +2,22 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import test from 'node:test';
 import { createTerminalServer } from './server.ts';
+import marketFunction from './api/market.ts';
 import { createAppStore } from './src/store/store.ts';
 import { selectInstrument, setChartRange, setIpoTab, setNewsFilter, toggleWatchlist } from './src/store/dashboardSlice.ts';
 import type {Instrument} from './src/types/market.ts';
+
+test('Vercel market function dispatches rewritten requests to the shared API', async () => {
+  const config = await marketFunction.fetch(new Request('https://vektor.test/api/market?vektorEndpoint=config'));
+  assert.equal(config.status,200);
+  assert.equal(config.headers.get('cache-control'),'no-store');
+  assert.deepEqual(Object.keys(await config.json()).sort(),['NSE','US','nseProvider']);
+
+  const search = await marketFunction.fetch(new Request('https://vektor.test/api/market?vektorEndpoint=search&market=US&q=A'));
+  assert.deepEqual(await search.json(),[]);
+  assert.equal((await marketFunction.fetch(new Request('https://vektor.test/api/market'))).status,404);
+  assert.equal((await marketFunction.fetch(new Request('https://vektor.test/api/market?vektorEndpoint=config',{method:'POST'}))).status,405);
+});
 
 test('Redux preserves per-market ranges and persists only watchlist updates', () => {
   const reliance: Instrument = {id:'NSE_EQ|INE002A01018',symbol:'RELIANCE',name:'Reliance Industries',market:'NSE'};
