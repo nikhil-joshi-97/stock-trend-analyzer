@@ -4,7 +4,7 @@ Vektor is a private stock and IPO dashboard with US data from Massive and option
 
 ## Run locally
 
-Use Node.js 22.12 or newer. From the checkout, run:
+Use Node.js 22.12 or newer within the Node 22 release line. From the checkout, run:
 
 ```sh
 npm ci
