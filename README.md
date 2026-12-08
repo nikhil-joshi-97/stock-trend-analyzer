@@ -1,70 +1,38 @@
-# Getting Started with Create React App
+# Vektor Terminal
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Vektor is a private stock and IPO dashboard with US data from Massive and optional NSE data from Upstox.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+Use Node.js 22.12 or newer. From the checkout, run:
 
-### `npm start`
+```sh
+npm ci
+npm run dev
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Open http://127.0.0.1:3000. Use Ctrl+K or ⌘K to search, select a chart period or style, and use the mouse or arrow keys to inspect OHLCV. The watchlist is saved to this browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Run `npm run build` and then `npm start` to serve the production build and API together. The production server defaults to loopback and accepts a `HOST` environment variable.
 
-### `npm test`
+## Project structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- `src/main.tsx` mounts React. `src/App.tsx` coordinates dashboard state and user actions.
+- `src/components/` contains the chart, quote, watchlist, signals, search, news, and IPO views.
+- `src/store/` contains the Redux Toolkit store, dashboard actions, and watchlist persistence.
+- `src/api/routes.ts` dispatches API requests. `src/api/provider.ts` handles provider credentials, caching, and request limits on the server.
+- `vite.config.ts` configures the React development server and connects it to the existing API handler. `server.ts` serves the built dashboard and the same API in production.
 
-### `npm run build`
+## Configure market data
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Copy `.env.example` to `.env` if needed, set `MASSIVE_API_KEY`, and restart the server. Vektor opens on NSE when Upstox is configured and falls back to US otherwise.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- `MASSIVE_API_KEY` enables US ticker lookup, daily bars, news, and IPO listings on the Basic plan. US current-session intraday is unavailable. All covers the history available on the configured feed, up to two years.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+To enable NSE, set UPSTOX_ANALYTICS_TOKEN in your local .env, restart the server, and select **NSE**. Upstox supplies NSE lookup, quotes, intraday and daily candles, news, and IPO data.
 
-### `npm run eject`
+The server listens on loopback and sends credentials directly to the provider. Keep `.env` local. Review provider display permissions before hosting data for other users.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The terminal derives 30-day return, average session volume, distance from SMA 20, RSI, MACD, and the 52-week range from provider bars. A dash means the field is unavailable. This app links to IPO information and has no order submission.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Run `npm run typecheck` to check TypeScript without building, or `npm test` for the production build and regression checks.
