@@ -29,7 +29,7 @@ export function createTerminalServer() {
     if (url.pathname.startsWith('/api/')) return handleApiRequest(request,response,url);
     if (request.method !== 'GET' && request.method !== 'HEAD') return send(response,405,{error:'GET or HEAD required.'});
     const isHome = url.pathname === '/';
-    const isLogo = url.pathname === '/vektor.svg';
+    const isLogo = url.pathname === '/stoxmap.svg';
     const asset = /^\/assets\/[\w.-]+\.(?:js|css)$/.test(url.pathname);
     if (!isHome && !isLogo && !asset) return send(response,404,{error:'Page not found.'});
     const path = isHome ? 'index.html' : url.pathname.slice(1);
@@ -49,5 +49,5 @@ export function createTerminalServer() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.PORT ?? 3000);
   const host = process.env.HOST || '127.0.0.1';
-  createTerminalServer().listen(port,host,()=>console.log('Vektor is running at http://'+host+':'+port));
+  createTerminalServer().listen(port,host,()=>console.log('StoxMap is running at http://'+host+':'+port));
 }

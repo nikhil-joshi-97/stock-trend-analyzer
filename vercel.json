@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:endpoint(config|search|bars|quotes|ipos|news)",
-      "destination": "/api/market?vektorEndpoint=:endpoint"
+      "destination": "/api/market?stoxmapEndpoint=:endpoint"
     }
   ]
 }

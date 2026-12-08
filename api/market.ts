@@ -13,10 +13,10 @@ export default {
     if (request.method !== 'GET') return respond(405,{error:'GET required.'});
     const url = new URL(request.url);
     if (url.pathname === '/api/market') {
-      const endpoint = url.searchParams.get('vektorEndpoint');
+      const endpoint = url.searchParams.get('stoxmapEndpoint');
       if (!endpoint || !/^[a-z]+$/.test(endpoint)) return respond(404,{error:'Unknown endpoint.'});
       url.pathname = '/api/'+endpoint;
-      url.searchParams.delete('vektorEndpoint');
+      url.searchParams.delete('stoxmapEndpoint');
     }
     try {
       return await handleApi(url,respond);

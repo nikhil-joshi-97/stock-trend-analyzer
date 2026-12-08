@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [
     react(),
     {
-      name:'vektor-api',
+      name:'stoxmap-api',
       configureServer(server) {
         server.middlewares.use((request,response,next) => {
           const url = new URL(request.url ?? '/','http://localhost');

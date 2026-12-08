@@ -14,7 +14,7 @@ export const compact = (value?: number) => value !== undefined && Number.isFinit
 export const money = (value: number | null | undefined, market: Market) => typeof value === 'number' && Number.isFinite(value) && value > 0 ? currencies[market].format(value) : '—';
 export const date = (time: number, market: Market, intraday: boolean) => dates[intraday ? 'intraday' : market].format(time);
 export const sameStock = (a: Instrument,b: Instrument) => a.market === b.market && a.id === b.id;
-export const missingKey = (market: Market) => 'Add ' + (market === 'NSE' ? 'UPSTOX_ANALYTICS_TOKEN' : 'MASSIVE_API_KEY') + ' to .env and restart Vektor.';
+export const missingKey = (market: Market) => 'Add ' + (market === 'NSE' ? 'UPSTOX_ANALYTICS_TOKEN' : 'MASSIVE_API_KEY') + ' to .env and restart StoxMap.';
 export function safeLink(value?: string) {
   try { const url = new URL(value ?? ''); return url.protocol === 'https:' ? url.href : ''; }
   catch { return ''; }

@@ -1,6 +1,6 @@
-# Vektor Terminal
+# StoxMap Terminal
 
-Vektor is a private stock and IPO dashboard with US data from Massive and optional NSE data from Upstox.
+StoxMap is a private stock and IPO dashboard with US data from Massive and optional NSE data from Upstox.
 
 ## Run locally
 
@@ -25,7 +25,7 @@ Run `npm run build` and then `npm start` to serve the production build and API t
 
 ## Configure market data
 
-Copy `.env.example` to `.env` if needed, set `MASSIVE_API_KEY`, and restart the server. Vektor opens on NSE when Upstox is configured and falls back to US otherwise.
+Copy `.env.example` to `.env` if needed, set `MASSIVE_API_KEY`, and restart the server. StoxMap opens on NSE when Upstox is configured and falls back to US otherwise.
 
 - `MASSIVE_API_KEY` enables US ticker lookup, daily bars, news, and IPO listings on the Basic plan. US current-session intraday is unavailable. All covers the history available on the configured feed, up to two years.
 

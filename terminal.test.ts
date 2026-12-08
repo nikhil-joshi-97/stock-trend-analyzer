@@ -8,15 +8,15 @@ import { selectInstrument, setChartRange, setIpoTab, setNewsFilter, toggleWatchl
 import type {Instrument} from './src/types/market.ts';
 
 test('Vercel market function dispatches rewritten requests to the shared API', async () => {
-  const config = await marketFunction.fetch(new Request('https://vektor.test/api/market?vektorEndpoint=config'));
+  const config = await marketFunction.fetch(new Request('https://stoxmap.test/api/market?stoxmapEndpoint=config'));
   assert.equal(config.status,200);
   assert.equal(config.headers.get('cache-control'),'no-store');
   assert.deepEqual(Object.keys(await config.json()).sort(),['NSE','US','nseProvider']);
 
-  const search = await marketFunction.fetch(new Request('https://vektor.test/api/market?vektorEndpoint=search&market=US&q=A'));
+  const search = await marketFunction.fetch(new Request('https://stoxmap.test/api/market?stoxmapEndpoint=search&market=US&q=A'));
   assert.deepEqual(await search.json(),[]);
-  assert.equal((await marketFunction.fetch(new Request('https://vektor.test/api/market'))).status,404);
-  assert.equal((await marketFunction.fetch(new Request('https://vektor.test/api/market?vektorEndpoint=config',{method:'POST'}))).status,405);
+  assert.equal((await marketFunction.fetch(new Request('https://stoxmap.test/api/market'))).status,404);
+  assert.equal((await marketFunction.fetch(new Request('https://stoxmap.test/api/market?stoxmapEndpoint=config',{method:'POST'}))).status,405);
 });
 
 test('Redux preserves per-market ranges and persists only watchlist updates', () => {
@@ -61,8 +61,8 @@ test('server serves the US-only dashboard and blocks disabled NSE routes', async
     assert.equal(page.status, 200);
     const html = await page.text();
     assert.match(html, /id="root"/);
-    assert.match(html, /rel="icon" type="image\/svg\+xml" href="\/vektor\.svg"/);
-    const logo = await request('/vektor.svg');
+    assert.match(html, /rel="icon" type="image\/svg\+xml" href="\/stoxmap\.svg"/);
+    const logo = await request('/stoxmap.svg');
     assert.equal(logo.status, 200);
     assert.match(logo.headers.get('content-type') ?? '', /^image\/svg\+xml/);
     const assets = [...html.matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g)].map(match => match[1]);
@@ -79,7 +79,7 @@ test('server serves the US-only dashboard and blocks disabled NSE routes', async
     for (const path of ['/api/search?market=NSE&q=RELIANCE','/api/bars?market=NSE','/api/ipos?market=NSE','/api/news?market=NSE','/api/quotes']) {
       const response = await request(path);
       assert.equal(response.status, 503);
-      assert.deepEqual(await response.json(),{error:'Add UPSTOX_ANALYTICS_TOKEN to .env and restart Vektor.'});
+      assert.deepEqual(await response.json(),{error:'Add UPSTOX_ANALYTICS_TOKEN to .env and restart StoxMap.'});
     }
     assert.equal((await request('/.env')).status, 404);
     assert.equal((await request('/src/api/provider.ts')).status, 404);

@@ -7,7 +7,7 @@ export default function ThemeSwitch() {
   function toggle() {
     document.documentElement.dataset.theme = nextTheme;
     setTheme(nextTheme);
-    try { localStorage.setItem('vektor-theme',nextTheme); } catch { /* Keep the current session theme. */ }
+    try { localStorage.setItem('stoxmap-theme',nextTheme); } catch { /* Keep the current session theme. */ }
   }
 
   return <button type="button" className="theme-toggle" aria-label={'Switch to '+nextTheme+' theme'} onClick={toggle}>

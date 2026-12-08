@@ -19,7 +19,7 @@ const routes = new Map<string,Route>([
 export async function handleApi<T>(url: URL, send: (status: number, body: unknown) => T): Promise<T> {
   const market = url.searchParams.get('market') === 'NSE' ? 'NSE' : 'US';
   if (!upstox && (market === 'NSE' || url.pathname === '/api/quotes')) {
-    return send(503, { error:'Add UPSTOX_ANALYTICS_TOKEN to .env and restart Vektor.' });
+    return send(503, { error:'Add UPSTOX_ANALYTICS_TOKEN to .env and restart StoxMap.' });
   }
   const route = routes.get(url.pathname);
   if (!route) return send(404, { error:'Unknown endpoint.' });
