@@ -2,6 +2,8 @@
 
 StoxMap is a private stock and IPO dashboard with US data from Massive and optional NSE data from Upstox.
 
+[Open StoxMap](https://stoxmap.vercel.app/)
+
 ## Run locally
 
 Use Node.js 22.12 or newer within the Node 22 release line. From the checkout, run:
