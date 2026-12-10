@@ -48,7 +48,7 @@ export default function Signals({daily,liveQuote,bars,range,trendLoading,loading
   const change = !trendLoading && open > 0 && close !== undefined && close > 0 ? (close-open)/open : null;
   const trend = change === null ? null : Math.abs(change) < 0.00005 ? 'Neutral' : change > 0 ? 'Bullish' : 'Bearish';
   return <section className="panel">
-    <div className="signals-heading">
+    <div className="signals-heading mb-[18px] flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <h2>Price &amp; Volume Signals</h2>
       <span className="trend-label" title="Price change from the first candle’s open to the last candle’s close in the selected chart range" role="status">
         {range === 'ALL' ? 'All History' : range} Trend <strong className={trend === 'Bullish' ? 'up' : trend === 'Bearish' ? 'down' : undefined}>

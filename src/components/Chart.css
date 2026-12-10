@@ -1,18 +1,3 @@
-.toolbar,
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.toolbar {
-  justify-content: space-between;
-}
-
-.toolbar {
-  flex-wrap: wrap;
-}
-
 .strip {
   background: var(--inner);
   border: 1px solid var(--border);
@@ -43,10 +28,4 @@
 
 #chart svg {
   height: auto;
-}
-
-@media (max-width: 620px) {
-  .toolbar button {
-    min-height: 44px;
-  }
 }

@@ -47,10 +47,10 @@ export default function App() {
   const setSelection = (instrument: Instrument) => dispatch(selectInstrument(instrument));
 
   return <>
-    <header>
+    <header className="flex flex-wrap items-center justify-between gap-[14px] px-[max(24px,4vw)] py-[14px] mobile:gap-x-2 mobile:px-3">
       <Brand/>
       <Search market={market} configured={configured} onSelect={setSelection}/>
-      <div className="header-actions">
+      <div className="flex items-center gap-[9px] mobile:gap-[5px] mobile:[&_button]:min-h-11">
       <div className="switch" role="group" aria-label="Markets">
         <div className="nse-option">
           <button type="button" aria-pressed={market === 'NSE'} aria-disabled={!feeds.NSE} aria-describedby={feeds.NSE ? undefined : 'nse-tooltip'}
@@ -64,7 +64,8 @@ export default function App() {
     </header>
     <Watchlist watchlist={watchlist} stock={stock} popular={market === 'NSE' ? [reliance] : popular}
       price={liveQuote?.price ?? daily.at(-1)?.c} onSelect={setSelection}/>
-    <main><div className="primary">
+    <main className="mx-auto grid max-w-[1900px] grid-cols-[minmax(0,2.05fr)_minmax(300px,1fr)] gap-6 px-[max(24px,4vw)] pt-7 pb-[50px] tablet:grid-cols-1 mobile:gap-3 mobile:px-3">
+      <div className="grid content-start gap-6 mobile:gap-3">
       <Quote stock={stock} daily={daily} liveQuote={liveQuote} loading={config.loading || dailyRequest.loading} saved={saved}
         onToggle={() => dispatch(toggleWatchlist(stock))}/>
       <Chart stock={stock} daily={daily} bars={bars} range={range} ranges={market === 'NSE' ? ['1D',...ranges] : ranges}
@@ -73,7 +74,8 @@ export default function App() {
         error={feedError ?? (range === '1D' ? intraday.error : dailyRequest.error)}/>
       <Signals daily={daily} liveQuote={liveQuote} bars={bars} range={range} trendLoading={chartLoading}
         loading={config.loading || dailyRequest.loading}/>
-    </div><aside>
+    </div>
+    <aside className="grid content-start gap-6 tablet:grid-cols-2 mobile:grid-cols-1 mobile:gap-3">
       <Ipos items={ipos.data} loading={config.loading || ipos.loading} error={feedError ?? ipos.error} market={market} tab={ipoTab} onChange={tab => dispatch(setIpoTab(tab))}/>
       <News items={news.data} loading={config.loading || news.loading} error={feedError ?? news.error} symbol={symbol} filter={newsFilter} onChange={filter => dispatch(setNewsFilter(filter))}/>
     </aside></main>

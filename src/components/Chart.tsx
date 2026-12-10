@@ -92,9 +92,9 @@ export default function Chart({stock,bars,daily,range,ranges,onRange,loading,err
   const [sma,setSma] = useState(true);
   const intraday = range === '1D';
   return <section className="panel chart-panel">
-    <div className="toolbar">
+    <div className="flex flex-wrap items-center justify-between gap-2.5 mobile:[&_button]:min-h-11">
       <Switch options={Object.fromEntries(ranges.map(value=>[value,value]))} value={range} onChange={onRange} label="Chart range"/>
-      <div className="actions"><button type="button" aria-pressed={sma} onClick={()=>setSma(value=>!value)}>SMA 20</button><Switch options={{Area:'Area',Candles:'Candles'}} value={style} onChange={setStyle} label="Chart style"/></div>
+      <div className="flex items-center gap-2.5"><button type="button" aria-pressed={sma} onClick={()=>setSma(value=>!value)}>SMA 20</button><Switch options={{Area:'Area',Candles:'Candles'}} value={style} onChange={setStyle} label="Chart style"/></div>
     </div>
     {loading || !bars.length ? <><div className="strip">OHLCV</div><div id="chart">
       {loading ? <Loading kind="chart" message="Loading price history…"/> : <Status>{error || 'No prices available for this period.'}</Status>}
