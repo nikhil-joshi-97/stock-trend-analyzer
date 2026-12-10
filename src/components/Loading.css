@@ -1,0 +1,75 @@
+.state {
+  color: var(--muted);
+  padding: 12px 0;
+}
+
+.loading-status {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 0;
+  font: 13px var(--mono);
+}
+
+.loading-spinner {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 2px solid var(--border);
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  animation: terminal-spin 750ms linear infinite;
+}
+
+.skeleton {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--skeleton);
+  animation: terminal-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.skeleton-chart {
+  width: 100%;
+  aspect-ratio: 800 / 380;
+  min-height: 150px;
+  margin: 6px 0;
+  background-color: var(--inner);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 23%, var(--border) 23% 23.5%);
+}
+
+.skeleton-card + .skeleton-card {
+  margin-top: 10px;
+}
+
+.skeleton-card .skeleton + .skeleton {
+  margin-top: 10px;
+}
+
+.skeleton-card .skeleton:first-child {
+  width: 36%;
+}
+
+.skeleton-card .skeleton:last-child {
+  width: 70%;
+}
+
+.loading-placeholder:empty {
+  display: none;
+}
+
+@keyframes terminal-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes terminal-pulse {
+  to { opacity: .48; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner,
+  .skeleton {
+    animation: none;
+  }
+}

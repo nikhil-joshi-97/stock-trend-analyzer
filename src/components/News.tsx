@@ -1,3 +1,4 @@
+import './Cards.css';
 import type {Headline, NewsFilter} from '../types/market.ts';
 import {safeLink} from '../utils/market.ts';
 import Loading, {Status} from './Loading.tsx';

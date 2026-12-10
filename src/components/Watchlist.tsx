@@ -1,3 +1,4 @@
+import './Watchlist.css';
 import type {Instrument} from '../types/market.ts';
 import { money, sameStock } from '../utils/market.ts';
 

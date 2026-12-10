@@ -1,0 +1,43 @@
+.switch {
+  display: inline-flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--inner);
+  padding: 3px;
+}
+
+.switch button {
+  border: 0;
+  background: transparent;
+  white-space: nowrap;
+  font: 13px var(--mono);
+}
+
+.switch button[aria-pressed=true] {
+  background: var(--selected);
+  color: var(--selected-text);
+}
+
+.spread {
+  display: flex;
+}
+
+.spread button {
+  flex: 1 1 auto;
+}
+
+@media(max-width:620px) {
+  .switch button {
+    padding: 7px;
+  }
+}
+
+
+@media (max-width: 620px) {
+  aside .switch button {
+    min-height: 44px;
+  }
+}

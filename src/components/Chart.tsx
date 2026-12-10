@@ -1,3 +1,4 @@
+import './Chart.css';
 import {useLayoutEffect, useRef, useState} from 'react';
 import type {Bar, Instrument, Range} from '../types/market.ts';
 import {average, compact, date, money} from '../utils/market.ts';

@@ -1,3 +1,4 @@
+import './Search.css';
 import {useEffect, useRef, useState} from 'react';
 import {errorMessage} from '../types/market.ts';
 import type {Instrument, Market} from '../types/market.ts';

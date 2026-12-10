@@ -1,0 +1,21 @@
+.brand-mark {
+  display: block;
+  flex: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.brand small {
+  display: block;
+  margin-top: 5px;
+  font: 11px var(--mono);
+  letter-spacing: 2px;
+  color: var(--muted);
+}

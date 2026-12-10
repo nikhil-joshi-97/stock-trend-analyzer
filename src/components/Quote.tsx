@@ -1,3 +1,4 @@
+import './Quote.css';
 import type {Bar, Instrument, Quote as LiveQuote} from '../types/market.ts';
 import { barsWithin, money } from '../utils/market.ts';
 

@@ -1,3 +1,5 @@
+import './components/Switch.css';
+import './App.css';
 import type {Bar, Instrument, Range} from './types/market.ts';
 import useMarketData from './hooks/useMarketData.ts';
 import Chart from './components/Chart.tsx';
@@ -37,6 +39,7 @@ export default function App() {
   const news = useMarketData('news',{market,filter:newsFilter,symbol:newsFilter === 'company' ? symbol : '',id:newsFilter === 'company' ? id : ''},configured);
   const daily = normalizeBars(dailyRequest.data ?? empty);
   const bars = range === '1D' ? normalizeBars(intraday.data ?? empty) : barsWithin(daily,rangeDays[range]);
+  const chartLoading = config.loading || (range === '1D' ? intraday.loading : dailyRequest.loading);
   const liveQuote = quote.data?.[id];
   const saved = watchlist.some(item => sameStock(item,stock));
   const feedError = !config.loading && !configured ? config.error ?? missingKey(market) : null;
@@ -66,9 +69,10 @@ export default function App() {
         onToggle={() => dispatch(toggleWatchlist(stock))}/>
       <Chart stock={stock} daily={daily} bars={bars} range={range} ranges={market === 'NSE' ? ['1D',...ranges] : ranges}
         onRange={value => dispatch(setChartRange({market,range:value}))}
-        loading={config.loading || (range === '1D' ? intraday.loading : dailyRequest.loading)}
+        loading={chartLoading}
         error={feedError ?? (range === '1D' ? intraday.error : dailyRequest.error)}/>
-      <Signals daily={daily} liveQuote={liveQuote} loading={config.loading || dailyRequest.loading}/>
+      <Signals daily={daily} liveQuote={liveQuote} bars={bars} range={range} trendLoading={chartLoading}
+        loading={config.loading || dailyRequest.loading}/>
     </div><aside>
       <Ipos items={ipos.data} loading={config.loading || ipos.loading} error={feedError ?? ipos.error} market={market} tab={ipoTab} onChange={tab => dispatch(setIpoTab(tab))}/>
       <News items={news.data} loading={config.loading || news.loading} error={feedError ?? news.error} symbol={symbol} filter={newsFilter} onChange={filter => dispatch(setNewsFilter(filter))}/>

@@ -1,0 +1,102 @@
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+header {
+  padding: 14px max(24px,4vw);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+main {
+  max-width: 1900px;
+  margin: auto;
+  padding: 28px max(24px,4vw) 50px;
+  display: grid;
+  grid-template-columns: minmax(0,2.05fr) minmax(300px,1fr);
+  gap: 24px;
+}
+
+.primary,
+aside {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+
+@media(max-width:1000px) {
+  main {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  aside {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:620px) {
+  header,
+  main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  main,
+  .primary,
+  aside {
+    gap: 12px;
+  }
+
+  aside {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nse-option {
+  position: relative;
+}
+
+.nse-option button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+#nse-tooltip {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 8px);
+  right: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--inner);
+  color: var(--text);
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.nse-option:hover button[aria-disabled="true"] + #nse-tooltip,
+.nse-option:focus-within button[aria-disabled="true"] + #nse-tooltip {
+  visibility: visible;
+}
+
+@media (max-width: 620px) {
+  header {
+    column-gap: 8px;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .header-actions button {
+    min-height: 44px;
+  }
+}

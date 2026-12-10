@@ -1,3 +1,4 @@
+import './Cards.css';
 import type {Ipo, IpoTab, Market} from '../types/market.ts';
 import {money,safeLink} from '../utils/market.ts';
 import Loading, {Status} from './Loading.tsx';

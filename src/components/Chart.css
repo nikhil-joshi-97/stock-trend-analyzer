@@ -1,0 +1,52 @@
+.toolbar,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar {
+  justify-content: space-between;
+}
+
+.toolbar {
+  flex-wrap: wrap;
+}
+
+.strip {
+  background: var(--inner);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-top: 16px;
+  padding: 9px 12px;
+  font: 12px var(--mono);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chart-panel svg {
+  width: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+.chart-panel svg text {
+  fill: var(--muted);
+  font: 12px var(--mono);
+}
+
+#chart:empty {
+  min-height: 240px;
+}
+
+#chart svg {
+  height: auto;
+}
+
+@media (max-width: 620px) {
+  .toolbar button {
+    min-height: 44px;
+  }
+}

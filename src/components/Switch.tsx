@@ -1,3 +1,4 @@
+import './Switch.css';
 export default function Switch<T extends string>({options, value, onChange, label, spread}: {
   options: Partial<Record<T,string>>; value: T; onChange: (value: T) => void; label: string; spread?: boolean;
 }) {
